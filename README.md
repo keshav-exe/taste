@@ -1,4 +1,6 @@
-# kshv taste
+# taste
+
+The skill is called `kshv-taste`.
 
 Design taste for your coding agent, from Keshav's corrections. It teaches how to decide, not what to look like, and works with your own design system or references. If you have none, it can use Keshav's house style: graphite ink controls, Allo, Nucleo duotone icons. Your agent builds behaviour on ui-sdk (or the primitives you already use) and applies the taste on top: colour only where it means something, springs with weight, hover that never moves, numbers that roll, and copy that says what happens. It includes a catalogue of 2024 and 2026 AI slop with the fix for each.
 
