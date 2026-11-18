@@ -1,11 +1,13 @@
 ---
 name: kshv-taste
-description: Design taste for coding agents, from Keshav's corrections. Teaches how to decide, not what to look like: find the real task, put data where the eye and hand already are, subtract what earns nothing, spend colour on meaning, move with weight, write copy that says what happens, and fix every AI slop tell (2024 and 2026) with what it was reaching for. Works with the project's own design system, with references the user gives, or with Keshav's house style (graphite ink, Allo, Nucleo duotone) when they opt in. Builds behaviour on ui-sdk unless the project already has a primitive library. Use when building or reviewing any interface, when UI "looks AI-generated", when choosing type, colour, spacing, motion, icons or copy, or when writing a before/after or scan-and-redline sequence.
+description: Design taste for coding agents, from Keshav's corrections, made to pair with ui-sdk (accessible components with no styles, where agents otherwise fall back on slop). Teaches how to decide, not what to look like: find the real task, put data where the eye and hand already are, subtract what earns nothing, spend colour on meaning, move with weight, write copy that says what happens, and fix every AI slop tell (2024 and 2026) with what it was reaching for. Works with the project's own design system, with references the user gives, or with Keshav's house style (graphite ink, Allo, Nucleo duotone) when they opt in. Builds behaviour on ui-sdk unless the project already has a primitive library. Use when building or reviewing any interface, when UI "looks AI-generated", when choosing type, colour, spacing, motion, icons or copy, or when writing a before/after or scan-and-redline sequence.
 ---
 
 # kshv-taste
 
 Generated UI is rarely wrong about the UX. An eyebrow wants to announce something, an accent border wants to mark what matters, a sub-label wants to explain. It says it the louder, older, vaguer way. This skill is the judgement for saying it the way a designer would ship it.
+
+**It pairs with ui-sdk.** ui-sdk gives an agent keyboard, focus, ARIA and forms with no styles at all; that blank slate is exactly where an agent reaches for its defaults. This skill supplies the judgement to finish those components.
 
 **It teaches taste, not a look.** Most of it is decisions that hold in any design system: what to cut, where data goes, how things move, what copy says. A small part is Keshav's own house style, and that part is used only when the user chooses it. Never repaint someone's product in the house style because this skill is installed.
 
