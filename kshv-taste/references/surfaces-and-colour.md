@@ -2,7 +2,22 @@
 
 Detail lives in the material, not in extra elements. "Super clean, minimal, professional."
 
-## Page and frame background
+## Principles (any design system)
+
+Apply these through whatever tokens the project uses.
+
+- **The page background is its plain base colour.** No gradients, tints, grids, dots, blobs or noise behind content.
+- **A card's edge is a hairline ring in the shadow stack, plus one soft shadow.** Not a `border` with a hard `shadow-sm`, not a floating `shadow-xl`. If the system's own card has a border, keep the system's card and drop the extra shadow.
+- **Nested radii nest:** inner radius = outer radius − the gap between them.
+- **One primary control per view**, visibly the strongest thing on it, in the system's primary colour. Everything else is quieter: a secondary surface, or a link.
+- **Colour is spent, not sprayed:** neutral ink for text and chrome; colour on icons, on one accent element, and on values by meaning (good, bad, urgent). Never a gradient, never a glow.
+- **Colour by meaning, not by sign.** A review time going down is good, so it's green.
+- **Every colour has a dark value.** Check every component in dark mode.
+- **Textures, if any, stay at a few percent of contrast.**
+
+Everything below is **House style**: use it only when the user chose Keshav's house style in step 0.
+
+## House style: page background
 
 Always plain white in light mode and the plain dark base in dark mode. Never a gradient, a tint, a dotted or lined grid, a radial mask, a blurred blob, or a noise layer behind content.
 
@@ -10,7 +25,7 @@ Why: a light-blue gradient frame was "tacky… never do that please", and the fl
 
 Surfaces *inside* the page (a code block, a well, a card) may have their own colour.
 
-## Cards
+## House style: cards
 
 ```
 background: var(--card)            /* #fff · dark #18191c */
@@ -26,7 +41,7 @@ box-shadow:
 - Nested radius: inner = outer − padding.
 - Cards sharing a row are tightened to their content. See [layout.md](layout.md#no-dead-bands).
 
-## Graphite ink (primary controls, knobs, handles)
+## House style: graphite ink (primary controls, knobs, handles)
 
 The Trail material. Use it for the primary button, switch knobs, slider thumbs, the selected item of a segmented control, menus and popovers that belong to a control.
 
@@ -59,11 +74,11 @@ On dark, the primary turns light so it still leads.
 
 For knobs that must stretch, pour, or melt into neighbours, use the WebGL ink in `assets/ink.ts` (signed-distance boxes, threads and beads blended into one body). Text and icons stay DOM on top.
 
-## Wells
+## House style: wells
 
 The light recess a knob or segmented control sits in: `background: var(--well)` (`#f4f4f5` · dark `#232428`), `inset 0 0 0 1px var(--hair), inset 0 1px 2px rgb(0 0 0 / .05)`, radius 12px around a 9px knob with 4px inset.
 
-## Colour
+## House style: colour
 
 Colour is spent, not sprayed.
 
@@ -88,7 +103,7 @@ Colour is spent, not sprayed.
 6. **Cool, never warm.** Shades of blue and cool grey; tint shadows blue if tinted at all (`rgb(15 30 60 / a)`). No creams, browns, kraft, rust or brass — "can we just not do that please? use shades of blue man please cooler tones."
 7. **Textures stay light.** Any grain or paper texture is a few percent of contrast. Heavy noise "looks super dark and gritty".
 
-## Dark mode
+## House style: dark mode
 
 Every colour needs a dark value: `light-dark(a, b)` in CSS. Ink lifts off a dark base and casts no shadow. Hairlines become `rgb(255 255 255 / .08)`. Check every component in dark before calling it done.
 

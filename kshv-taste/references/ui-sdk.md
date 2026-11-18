@@ -1,6 +1,8 @@
 # ui-sdk is the primitive layer
 
-Build on ui-sdk (`@ui-sdk/react`, `@ui-sdk/core`), not on stock shadcn components. ui-sdk ships the behaviour — keyboard, focus, ARIA, dismissal, forms, server rendering, right to left — and renders no styles. That is exactly the split this taste needs: the behaviour is solved and accessible, and every pixel is still yours to decide.
+**First check what the project already uses.** If it has a primitive library (Radix, Base UI, React Aria, or ui-sdk), or a component set built on one (shadcn/ui), build with that: it's part of their design system, and step 0 decided whether to follow it. Apply the taste through their components. Use ui-sdk when you're starting fresh, when the project has no primitives, or when a control it needs isn't covered.
+
+For new work, build on ui-sdk (`@ui-sdk/react`, `@ui-sdk/core`) rather than stock shadcn components. ui-sdk ships the behaviour — keyboard, focus, ARIA, dismissal, forms, server rendering, right to left — and renders no styles. That is exactly the split this taste needs: the behaviour is solved and accessible, and every pixel is still yours to decide.
 
 **Why not shadcn:** a shadcn component arrives with a look already decided (bordered card, `shadow-sm`, `rounded-md`, zinc, muted description). That look is the 2026 default slop in [slop-catalogue.md](slop-catalogue.md). Starting from it means every taste decision is an edit against someone else's defaults, and the defaults leak. Starting from an unstyled ui-sdk part means nothing is on screen you didn't put there. Tailwind, `cn()` and the shadcn CLI for non-behaviour pieces (utilities, tokens) are fine; the controls come from ui-sdk.
 
@@ -25,7 +27,7 @@ Everything below is taken from the ui-sdk docs that ship in the package (`node_m
 
    A CSS Module loads too late to declare it. Keep it in the global stylesheet.
 
-4. **Don't import `@ui-sdk/core/web.css`.** It's the optional default look. This skill is the look; starting from web.css re-introduces someone else's decisions. (If a project already uses it, the docs say to import it after Tailwind with `@import "@ui-sdk/core/web.css" layer(components);`.)
+4. **Don't import `@ui-sdk/core/web.css`** unless the user wants ui-sdk's default look. It's someone else's decisions; the chosen design system should style the parts. (If a project already uses it, the docs say to import it after Tailwind with `@import "@ui-sdk/core/web.css" layer(components);`.)
 5. Add to the project's `AGENTS.md`: *before using ui-sdk, read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `core.md` by heading, and read `rendering.md` next to it.* Read only the component pages you use; `core.md` is over 300 KB, so search it by heading.
 6. No provider. Components that hold state need `"use client"` in Next.js.
 
@@ -174,4 +176,4 @@ Test with `@ui-sdk/core/testing`: `mount`, `checkPattern(root, "radio-group")`, 
 ## Where taste sits on top
 
 ui-sdk owns: element, role, focus, keys, ARIA, form participation, state attributes.
-The taste layer owns: everything you see and feel — surfaces, type, colour, spacing, motion, copy, and what data sits on the control. Never fight ui-sdk for the behaviour; never let a default decide the look.
+The chosen design system, with this skill's taste applied, owns everything you see and feel — surfaces, type, colour, spacing, motion, copy, and what data sits on the control. Never fight ui-sdk for the behaviour; never let a default decide the look.

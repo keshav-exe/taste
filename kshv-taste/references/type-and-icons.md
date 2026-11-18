@@ -1,6 +1,16 @@
 # Type and icons
 
-## Typeface
+## Principles (any design system)
+
+- **Use the system's typeface.** If there is none and the user didn't pick the house style, choose one deliberately and say why; never default to whatever the framework template shipped.
+- **Headings tighter than body:** semibold, negative tracking, leading 1.05–1.15. Body leading about 1.45–1.5, not 1.625–1.75.
+- **Weight never changes on interaction.** Hover, selected and current states change colour, not weight.
+- **Numbers are `tabular-nums`.** Sentence case everywhere. `text-pretty` on paragraphs, `text-balance` on headlines.
+- **Every icon on a control depicts its label** (decision tree below). One icon set, one style, at text size beside its label. Never in a tile, circle or bordered square.
+
+Everything below marked **House style** applies only when the user chose it in step 0.
+
+## House style: typeface
 
 - **Allo** for everything on the tasteful side (`npm i allo-font`, then `import "allo-font"` once and `font-family: "Allo", var(--font-sans)`).
 - No Inter, no Plus Jakarta, no default Geist on a product surface. Inter + Plus Jakarta is the 2024 generated look; Geist with `tracking-tight` is the 2026 Opus default. Both say "nobody chose this".
@@ -26,7 +36,7 @@
 
 ## Icons
 
-- Library: **Nucleo `nucleo-ui-essential-fill-duo-18`** (free, 18px grid, duotone). Its second layer already has `fillOpacity 0.4`; don't fade it again.
+- House style library: **Nucleo `nucleo-ui-essential-fill-duo-18`** (free, 18px grid, duotone). Its second layer already has `fillOpacity 0.4`; don't fade it again.
 - Lucide outlines are the slop side's icons. Use them only when you are drawing slop on purpose.
 - Render duotone in a hue: `<span style={{ color: HUE.blue }}><IconEnvelopeFillDuo18 width={16} height={16} /></span>`.
 

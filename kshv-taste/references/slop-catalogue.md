@@ -4,6 +4,8 @@ Slop isn't wrong about the UX. An eyebrow wants to announce something; an accent
 
 Two generations. Learn both; the second is the one you will produce by default.
 
+The fixes below are written in the house style (Allo, graphite, cobalt). In another design system, make the same move with its tokens: the eyebrow still becomes a changelog link, the left border still becomes a ring, the stat cards still fuse into one bar.
+
 ## Spot it fast
 
 ```

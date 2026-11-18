@@ -22,6 +22,7 @@ How many states?
 └── more → Select or Radio
 ```
 
+- In another design system, use its segmented control and give the indicator real material (a raised surface that slides, in a recessed well). The graphite knob below is the house style.
 - **Never flat black segmented tabs.** They were rejected for "something nicer".
 - The knob carries the word and an icon that depicts it. Checked text white; unchecked `--ink3`, hovering it darkens to `--ink2`; the icon fades to 70% when unchecked.
 - The knob pours across (leading edge stiffer spring, trailing edge softer) — see [motion.md](motion.md#liquid-continuity).
