@@ -1,10 +1,10 @@
 ---
-name: kshv-taste
+name: taste
 description: >-
-  Design taste for coding agents, from Keshav's corrections, made to pair with ui-sdk (accessible components with no styles, where agents otherwise fall back on slop). Teaches how to decide, not what to look like: find the real task, put data where the eye and hand already are, subtract what earns nothing, spend colour on meaning, move with weight, write copy that says what happens, and fix every AI slop tell (2024 and 2026) with what it was reaching for. Works with the project's own design system, with references the user gives, or with Keshav's house style (graphite ink, Allo, Nucleo duotone) when they opt in. Builds behaviour on ui-sdk unless the project already has a primitive library. Use when building or reviewing any interface, when UI "looks AI-generated", when choosing type, colour, spacing, motion, icons or copy, or when writing a before/after or scan-and-redline sequence.
+  Design taste for coding agents, from Keshav's corrections, made to pair with ui-sdk (accessible components with no styles, where agents otherwise fall back on slop). Teaches how to decide, not what to look like: find the real task, put data where the eye and hand already are, subtract what earns nothing, spend colour on meaning, move with weight, write copy that says what happens, and fix every AI slop tell (2024 and 2026) with what it was reaching for. Works with the project's own design system, with references the user gives, with a style skill (ink-taste, dew-taste, toplight-taste, or mdxcn-taste for figures in prose), or with the graphite house style when they opt in. The typeface and icon pack are the user's choice, never imposed. Builds behaviour on ui-sdk unless the project already has a primitive library. Use when building or reviewing any interface, when UI "looks AI-generated", when choosing type, colour, spacing, motion, icons or copy, or when writing a before/after or scan-and-redline sequence.
 ---
 
-# kshv-taste
+# taste
 
 Generated UI is rarely wrong about the UX. An eyebrow wants to announce something, an accent border wants to mark what matters, a sub-label wants to explain. It says it the louder, older, vaguer way. This skill is the judgement for saying it the way a designer would ship it.
 
@@ -28,16 +28,23 @@ Does the request already say which look to use?
     │      Recommend following it.
     └── It has none
         → ask: "Do you have a design system or references you want me to follow?
-           If not, I can use Keshav's house style (graphite controls, Allo, duotone icons)."
+           If not, I can use one of the taste styles: Ink (graphite chrome), Dew (glass beads) or
+           Toplight (lit toolbars), or the graphite house style."
+
+Then settle the two choices people have opinions about, the same way: use what the project already has; if it has none, offer options and recommend one ([type-and-icons.md](references/type-and-icons.md#choosing)).
+
+- **Typeface:** Allo, Geist, Inter, Instrument Sans, DM Sans, Satoshi, or the system font.
+- **Icon pack:** Nucleo, Hugeicons, Radix Icons, Phosphor, Pika Icons, Tabler, Lucide.
 ```
 
 Then follow the answer:
 
 | They choose | What you do |
 | --- | --- |
-| **Their existing design system** | Use its type, colours, radii, shadows and components exactly. Apply every principle in this skill through their tokens: their accent spent once, their card style without dead bands, their buttons with copy that names the action. Never introduce Allo, graphite ink or Nucleo into it. |
+| **Their existing design system** | Use its type, colours, radii, shadows and components exactly. Apply every principle in this skill through their tokens: their accent spent once, their card style without dead bands, their buttons with copy that names the action. Never introduce another typeface, icon pack or graphite ink into it. |
 | **References they give** (sites, screenshots, a Figma file) | Take the technique and the decisions you can see, then build your own version. Don't reproduce the reference's layout, metaphor or chrome with new colours ([effects-and-demos.md](references/effects-and-demos.md#original-not-derivative)). Say what you changed. |
-| **Keshav's house style** | Use the values marked **House style** in the references: graphite ink, Allo, Nucleo duotone, the cool palette, the vivid icon hues. |
+| **A taste style** (`ink-taste`, `dew-taste`, `toplight-taste`; `mdxcn-taste` for figures in docs and write-ups) | Load that skill next to this one. It owns the look (tokens, materials, components); this skill still owns the procedure, the rules that are never broken and the review. Where they disagree on a value, the style wins. |
+| **The graphite house style** | Use the values marked **House style** in the references: graphite ink, the cool palette, the vivid icon hues. The typeface and icon pack are still the user's pick. |
 
 Record the choice in the project's `AGENTS.md` or `DESIGN.md` so the next session doesn't ask again.
 
@@ -68,12 +75,12 @@ Run these in order for every component or page. Do not skip a step because the b
 2. **Pick the behaviour.** If the project already uses a primitive library (Radix, Base UI, React Aria, ui-sdk), use it. Otherwise use ui-sdk: match the task with the table in [references/ui-sdk.md](references/ui-sdk.md), or define a primitive with `definePrimitive`. Never hand-write `role="switch"`, `role="radiogroup"`, `role="dialog"` and friends on a `div`.
 3. **Find where the eye and hand already are.** Put the data there: the price on the slider thumb, the delta beside the number, the card's expiry on the timeline under it. If two things would collide, design their merged state (see [interaction](references/interaction.md#merge-dont-collide)).
 4. **Subtract.** For each element ask: what breaks without it? If nothing, delete it. Eyebrows, sub-labels, icon tiles, decorative badges, "Learn more" links, trays, ghost slots and key hints go first.
-5. **Set the type and icons** from the chosen system, each icon depicting its label's meaning.
+5. **Set the type and icons** from the chosen system and pack, as named Tailwind utilities (no arbitrary values), each icon depicting its label's meaning.
 6. **Spend colour once.** Neutral ink everywhere. Colour goes on icons, on one accent element, and on values whose meaning is good or bad. Never on a surface wash, a gradient or a glow.
 7. **Give it material.** One primary control per view, visibly the strongest thing on it. Cards edge with a hairline ring and a soft shadow, not a border plus a hard shadow.
 8. **Move it with weight.** Springs, critically damped, no overshoot on controls. Every changing number animates its digits. Hover reveals; hover never moves what hangs off it.
 9. **Write the copy last, against the real task.** Outcome first, plain, sentence case, specific numbers, no em dashes, no exclamation marks.
-10. **Check edge states and the frame.** Empty, max, disabled, loading, dark mode, reduced motion, keyboard, a 375px phone. Fit the view (≤ ~1120×750 for a showcase frame).
+10. **Check edge states and the frame.** Empty, max, disabled, loading, dark mode, reduced motion, keyboard, a 375px phone. Fit the view (≤ 1120×750 for a showcase frame).
 11. **Run the review checklist below.** Fix every miss before you show anything.
 
 ## Rules that are never broken
@@ -93,7 +100,20 @@ These hold in every design system. Each one came from a direct correction.
 - **No illustrated hands, arms or wrists.** They looked "ugly and scary" and "crooked and cheap and childish".
 - **Demos wait for the user.** No auto-play; a real input starts the flow. Show only what the real product would show.
 
-House style adds three more, only when it's chosen: graphite ink, never `#000`; Allo with Nucleo duotone; cool blues and greys, never warm creams, browns or rust.
+House style adds two more, only when it's chosen: graphite ink, never `#000`; cool blues and greys, never warm creams, browns or rust.
+
+<!-- common:start (from common.md, run scripts/sync-common.mjs) -->
+## Common rules
+
+These hold in every design and every style.
+
+- **Text is a cost.** Each word has to change what the reader does or knows. Fewer is the default. A title needs no sub-label, a section no intro, a control no caption. Models fill space with labels because a label is cheap and looks like design; readers skip all of it, and it buries the lines that matter.
+- **Never write** an eyebrow above a title, a tagline or slogan, a sentence that explains what the screen already shows, "Learn more", "Get started", "Welcome back!", an exclamation mark or an em dash. Sentence case only.
+- **No card highlights.** No accent left border, tinted header band, glow or "featured" ring to mark one card. Mark importance with position, size, or one value in colour.
+- **No decorative gradients.** Not on a page, text, button, badge or icon tile. A gradient that does a job (a fade mask over clipped content) is fine.
+- **Typeface and icon pack are the user's.** Use the project's. If it has none, offer options (the taste skill's type-and-icons reference lists them), recommend one, and keep to one family and one pack. Take icons as a prop or through one wrapper so the pack can change in one place.
+- **Tailwind: named utilities, no arbitrary values.** Before typing `[…]`: a scale utility (`p-0.75`, `min-w-28`, `rounded-lg`), then a theme token, then a new `@theme` token with a name that says what it is. Then run `npx @tailwindcss/cli canonicalize` from the project.
+<!-- common:end -->
 
 ## Review checklist
 

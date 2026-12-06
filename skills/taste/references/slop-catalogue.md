@@ -4,7 +4,7 @@ Slop isn't wrong about the UX. An eyebrow wants to announce something; an accent
 
 Two generations. Learn both; the second is the one you will produce by default.
 
-The fixes below are written in the house style (Allo, graphite, cobalt). In another design system, make the same move with its tokens: the eyebrow still becomes a changelog link, the left border still becomes a ring, the stat cards still fuse into one bar.
+The fixes below are written in the house style (graphite, cobalt). In another design system, make the same move with its tokens: the eyebrow still becomes a changelog link, the left border still becomes a ring, the stat cards still fuse into one bar.
 
 ## Spot it fast
 
@@ -30,7 +30,7 @@ Inter body, Plus Jakarta 800 headlines, leading 1.75, indigo→purple→pink gra
 | Slop element | What it was reaching for | Taste fix |
 | --- | --- | --- |
 | Uppercase tracked eyebrow pill "🚀 INTRODUCING MARGIN AI ✨" | Announce what's new | A changelog link that says *what* is new: `[New] Margin now reads your whole repo ›`, a white pill with a hairline ring, cobalt "New" chip, chevron that nudges on hover |
-| Gradient-text headline in Title Case | Emphasis | One plain claim in Allo 600, −0.03em: "Catch bugs before your reviewer does." |
+| Gradient-text headline in Title Case | Emphasis | One plain claim in the project's typeface at 600, tight tracking: "Catch bugs before your reviewer does." |
 | Grey paragraph of hype | Explain the product | One sentence of what it does, `--ink3`, leading 1.5 |
 | Gradient "Get Started Free →" with a coloured drop shadow | The primary action | Graphite ink button named for the real first step: `Try it on a PR` |
 | Bordered "Learn More" | A second path | A quiet underlined link to proof: `Read a real review ›` |
@@ -46,7 +46,7 @@ Inter body, Plus Jakarta 800 headlines, leading 1.75, indigo→purple→pink gra
 | Settings: icon tile + "Notification Preferences" + "Manage how you receive notifications." + toggles each with a sentence | Explain each toggle | Title "Notifications"; each toggle's track stretches into the choices the sentence described (`Mentions / All / Off`), the knob becomes the thumb, the outcome updates under it |
 | Three stat cards: UPPERCASE LABEL, icon in a circle, number, "↑ +20.1% from last month", "View Report →" | Compare performance | One flush bar with seams; comparison said once above; each figure in Flow beside its delta pill; a sparkline you can scrub; delta coloured by meaning |
 
-## 2026 slop: Opus out of the box
+## 2026 slop: a strong model with no direction
 
 What a strong model builds today with no skill and no direction: competent, current, generic. **Nothing is broken; nothing is decided.** This is the one you'll produce unless you follow this skill.
 
@@ -56,7 +56,7 @@ shadcn `Card` everywhere (1px `#e4e4e7` border + `shadow-sm`, `rounded-xl`), Gei
 | --- | --- |
 | Hero as a bordered Card on a faint masked grid | A white surface with a hairline ring and float shadow; no grid |
 | Badge "✨ New · Introducing Margin 2.0 →" | Changelog link saying what changed |
-| "AI code review that understands your codebase" (Geist 600, −0.025em, leading 1.15) | A claim in Allo: "Catch bugs before your reviewer does." |
+| "AI code review that understands your codebase" (Geist 600, −0.025em, leading 1.15) | A claim in the project's typeface: "Catch bugs before your reviewer does." |
 | Muted paragraph "…with full codebase context, catching bugs and security issues before they ship." | One concrete sentence about what it does and for whom |
 | `Get started →` (`#18181b`, rounded-md) + `Book a demo` outline | `Try it on a PR` in graphite ink + `Read a real review ›` link |
 | "Preview" card assembled from Card parts: icon box, "PR #4127 / Fix retry logic", green "Reviewed" badge, three check rows ("No security issues / Scanned 14 files"), "Review completed in 42s · View details" | It *describes* the product. Show the product: the diff and the comment. |

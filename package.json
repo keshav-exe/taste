@@ -1,0 +1,39 @@
+{
+  "name": "@kshv/taste",
+  "version": "1.0.0",
+  "description": "Design taste for coding agents, as five skills that sit on top of ui-sdk: taste, ink-taste, dew-taste, toplight-taste and mdxcn-taste.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "skills",
+    "design",
+    "ui-sdk",
+    "taste"
+  ],
+  "homepage": "https://taste.kshv.me",
+  "bugs": "https://github.com/keshav-exe/taste/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshav-exe/taste.git"
+  },
+  "license": "MIT",
+  "author": "Keshav <https://kshv.me>",
+  "type": "module",
+  "bin": {
+    "taste": "bin/taste.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,35 +1,74 @@
 # taste
 
-The skill is called `kshv-taste`.
+Design taste for your coding agent.
 
-Design taste for your coding agent, from Keshav's corrections. It teaches how to decide, not what to look like, and works with your own design system or references. If you have none, it can use Keshav's house style: graphite ink controls, Allo, Nucleo duotone icons. Your agent builds behaviour on ui-sdk (or the primitives you already use) and applies the taste on top: colour only where it means something, springs with weight, hover that never moves, numbers that roll, and copy that says what happens. It includes a catalogue of 2024 and 2026 AI slop with the fix for each.
+ui-sdk gives an agent components that work: keyboard, focus, ARIA, forms, and no styles. taste is the layer on top that decides how they look and move. Works with any model that reads `SKILL.md`. The typeface, icon pack and design system stay yours.
 
-Free and open source under the MIT license.
+Free and open source under the MIT license. Site: [taste.kshv.me](https://taste.kshv.me).
 
 ## Install
 
 ```bash
-npx skills add keshav-exe/taste-skill --skill kshv-taste
+npx skills add keshav-exe/taste
 ```
 
-That works with Claude Code, Codex and the other agents the [skills CLI](https://github.com/vercel-labs/skills) supports. To install by hand, copy the `kshv-taste` folder into your agent's skills folder:
+That installs every skill below into Claude Code, Codex and the other agents the [skills CLI](https://github.com/vercel-labs/skills) supports. Add `--skill ink-taste` to take one.
 
-- Claude Code: `~/.claude/skills/kshv-taste`
-- Codex: `~/.codex/skills/kshv-taste`
-- Anything else: point your `AGENTS.md` at `kshv-taste/SKILL.md`
-
-To update, run the install command again.
-
-The code assets use `motion`. The house style also needs Allo and Nucleo, and new projects get ui-sdk for behaviour:
+Or use the package, which has no dependencies:
 
 ```bash
-pnpm add @ui-sdk/react @ui-sdk/core motion allo-font nucleo-ui-essential-fill-duo-18
+npx @kshv/taste add taste ink-taste
+npx @kshv/taste add --all -g
 ```
 
-## What's inside
+`-g` installs for your user (`~/.claude/skills`) instead of the project. `-a codex` installs to `.agents/skills` (`~/.codex/skills` with `-g`), and `-a agents` to `.agents/skills`. `npx @kshv/taste list` shows what's in the package.
 
-- `SKILL.md`: the build procedure, the rules that are never broken, the review checklist
-- `references/`: ui-sdk, surfaces and colour, type and icons, layout, motion, interaction, copy, the slop catalogue, effects and demos
-- `assets/`: `flow.tsx` (blur digit roll), `ink.ts` (graphite ink on WebGL2), `spring-ease.ts`, `redlines.tsx`
+To pin the skills in a project's `package.json`, install the package and let the skills CLI link them into your agents:
 
-Watch this repo to hear when a rule lands.
+```bash
+npm i -D @kshv/taste
+npx skills sync
+```
+
+To install by hand, copy a folder from [`skills/`](skills) into your agent's skills folder: `~/.claude/skills`, `~/.codex/skills`, or anywhere your `AGENTS.md` points.
+
+To update, run the install again with `--force` (`@kshv/taste`) or `npx skills update`.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [`taste`](skills/taste) | The judgement behind all of it. A build procedure, the rules that are never broken, a review checklist, and a catalogue of 2024 and 2026 AI slop with the fix for each. Works with your own design system, or with a style below. |
+| [`ink-taste`](skills/ink-taste) | Chrome made of one body of ink: navigation, menus and popovers that pour out of what you pointed at. Graphite in dark mode, paper in light. |
+| [`dew-taste`](skills/dew-taste) | Liquid-glass beads in blue, green and red on calm white surfaces. Colour only ever arrives as a bead. |
+| [`toplight-taste`](skills/toplight-taste) | Toolbars and docks lit from above, once. Machined controls, concentric radii, one coloured chip. |
+| [`mdxcn-taste`](skills/mdxcn-taste) | Framed ASCII figures next to prose: timelines, diffs, tables, meters. Picks the form for the host (MDX, Comark, Knap, a README). |
+
+Start with `taste`. Add a style skill when you want a look, not just judgement. A style owns the values (tokens, materials, components); `taste` still owns the procedure and the review.
+
+Every design skill shares the same rules, kept in [`common.md`](common.md): minimal text, no eyebrows, taglines or card highlights, no decorative gradients, your icon pack and typeface, and named Tailwind utilities instead of arbitrary values. Edit it, then run `node scripts/sync-common.mjs`.
+
+## With ui-sdk
+
+```bash
+pnpm add @ui-sdk/react @ui-sdk/core motion
+```
+
+The style skills build on ui-sdk parts (`Button`, `Switch`, `Slider`, `Menu`, `Select`, `Tooltip`) and never hand-roll a `role=`. Their code assets also use `motion`. `dew-taste` needs ui-sdk. `ink-taste` is plain React with ui-sdk for behaviour. `toplight-taste` wants Tailwind v4.
+
+## What's inside a skill
+
+```
+skills/<name>/
+├── SKILL.md        the procedure, the rules and the review
+├── references/     values and recipes, loaded when the task needs them
+└── assets/         code to copy into your project, not to rewrite from memory
+```
+
+## Credits
+
+`mdxcn-taste` is built on [mdxcn](https://github.com/shadcn-labs/mdxcn) from shadcn-labs. The copy here follows the registry as of December 2026; the latest is always at [mdxcn.dev/skill.md](https://mdxcn.dev/skill.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
