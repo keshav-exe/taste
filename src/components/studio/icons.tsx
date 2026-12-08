@@ -35,6 +35,11 @@ const WEIGHT: Partial<Record<IconStyle, string>> = { thin: "thin", light: "light
 export function Icon({ name, size = 16, className, ...rest }: { name: IconName; size?: number; className?: string } & Omit<SVGProps<SVGSVGElement>, "ref">) {
   const { library, style } = useContext(IconLook);
   const entry = MAP[name];
+  // "Yours" is the project's own pack, which the studio can't load: draw Lucide in its place.
+  if (library === "yours") {
+    const C = entry.lucide as Svg;
+    return <C size={size} aria-hidden className={className} strokeWidth={1.8} {...rest} />;
+  }
   if (library === "pika") {
     const set = entry.pika as Styled<IconSvgElement>;
     return <PikaIcon icon={set[style] ?? set.outline!} size={size} aria-hidden className={className} {...rest} />;

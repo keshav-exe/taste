@@ -9,7 +9,7 @@ import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { useState, type ReactNode } from "react";
 import { Line, RootProvider, useRoot } from "@/components/studio/canvas/kit";
 import { Icon, IconProvider, type IconName } from "@/components/studio/icons";
-import { DEFAULTS, type PresetId } from "@/lib/studio/config";
+import { DEFAULTS, shown, type PresetId } from "@/lib/studio/config";
 import { lookCss } from "@/lib/studio/look";
 import type { Skin } from "../dashboard";
 import { ENVS, initials, METRICS, NAV, PROJECTS, RECENT, REGIONS, RELEASE, SERIES, STAGES, USER, WORKSPACE, type Deploy, type Env } from "../model";
@@ -27,7 +27,7 @@ function Shell({ preset, children }: { preset: PresetId; children: ReactNode }) 
   const c = DEFAULTS[preset];
   return (
     <div ref={setRoot} className="contents">
-      <IconProvider value={c.icons} style={c.iconStyle}>
+      <IconProvider value={shown(c).icons} style={shown(c).iconStyle}>
         <RootProvider value={root}>{children}</RootProvider>
       </IconProvider>
     </div>

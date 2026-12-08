@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Window } from "@/components/store/scenes/window";
-import { DEFAULTS, PRESETS, type PresetId } from "@/lib/studio/config";
+import { DEFAULTS, PRESETS, shown, type PresetId } from "@/lib/studio/config";
 import { lookCss } from "@/lib/studio/look";
 import { IconProvider } from "../icons";
 import { CardBalance, Contributions, Transfer } from "./finance";
@@ -21,7 +21,7 @@ export function PresetScene({ preset }: { preset: PresetId }) {
     <Window title={PRESETS[preset].label}>
       <div data-preset-scene={preset} ref={setRoot} className="p-6">
         <style>{css}</style>
-        <IconProvider value={config.icons} style={config.iconStyle}>
+        <IconProvider value={shown(config).icons} style={shown(config).iconStyle}>
           <RootProvider value={root}>
             <div className="grid grid-cols-3 items-start gap-4">
               <div className="grid gap-4">

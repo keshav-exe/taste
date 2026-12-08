@@ -1,5 +1,5 @@
 import { HOVER, RULES, scoped } from "./css";
-import { ACCENTS, BASES, FONTS, RADII, type Config, type PresetId } from "./config";
+import { ACCENTS, BASES, FONTS, RADII, shown, type Config, type PresetId } from "./config";
 
 // A config, compiled to CSS on the data-slot and state attributes ui-sdk renders. The shared
 // part rules come first; each preset then lays its material over them. Every pick (base,
@@ -28,7 +28,8 @@ const ch = (l: number, c: number, h: number) => `${f(Math.max(0, Math.min(1, l))
 /** Every shade a look needs, computed here as plain oklch(), never with relative colour
  * syntax: that cuts off Safari before 18 and Firefox before 128. The accent also travels as
  * bare "L C H" channels, so a layer can write oklch(var(--t-acc-hi-ch) / 0.3). */
-function palette(c: Config) {
+function palette(config: Config) {
+  const c = shown(config);
   const b = BASES[c.base];
   const A = ACCENTS[c.accent];
   const mono = c.accent === "mono";
@@ -93,8 +94,10 @@ export function vars(c: Config, preview: boolean): [string, string][] {
 
   const chart = chartColors(c).map(([l, d]) => (l === d ? l : ld(l, d)));
 
-  const font = FONTS[c.font][preview ? "preview" : "stack"];
-  const head = FONTS[c.heading][preview ? "preview" : "stack"];
+  // "Yours" inherits the project's face on install; the studio previews the preset's.
+  const type = preview ? shown(c) : c;
+  const font = FONTS[type.font][preview ? "preview" : "stack"];
+  const head = FONTS[type.heading][preview ? "preview" : "stack"];
   const translucent = c.menu === "translucent";
   const bold = c.menuAccent === "bold";
 

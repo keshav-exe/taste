@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Figtree, Geist, Geist_Mono, IBM_Plex_Sans, Inter, JetBrains_Mono, Lora, Manrope, Newsreader, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "allo-font";
 import { DESCRIPTION, SITE_URL, TITLE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -13,6 +13,15 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 // The studio's serif choice.
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"] });
+// The rest of the studio's type picks. Not preloaded: only the studio uses them, on demand.
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], preload: false, display: "swap" });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], preload: false, display: "swap" });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], preload: false, display: "swap" });
+const plex = IBM_Plex_Sans({ variable: "--font-plex", weight: ["400", "500", "600", "700"], subsets: ["latin"], preload: false, display: "swap" });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], preload: false, display: "swap" });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], preload: false, display: "swap" });
+const lora = Lora({ variable: "--font-lora", subsets: ["latin"], preload: false, display: "swap" });
+const studioFonts = [dmSans, manrope, spaceGrotesk, plex, figtree, jetbrains, lora].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable} ${inter.variable} ${jakarta.variable} ${newsreader.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${mono.variable} ${inter.variable} ${jakarta.variable} ${newsreader.variable} ${studioFonts} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

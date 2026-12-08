@@ -3,7 +3,7 @@
 import { bindDrag, dragThreshold } from "@ui-sdk/core";
 import { createVelocityTracker, projectDistance } from "@ui-sdk/core/gesture";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import type { Config } from "@/lib/studio/config";
+import { shown, type Config } from "@/lib/studio/config";
 import { lookCss } from "@/lib/studio/look";
 import { IconProvider } from "../icons";
 import { Alerts, Averaging, Balance, CardBalance, ConnectBank, Contributions, Holdings, Payout, Savings, Spending, Transactions, Transfer, Upcoming } from "./finance";
@@ -395,7 +395,7 @@ export function Canvas({ config }: { config: Config }) {
     <div data-canvas style={{ background: "transparent", ["--ground" as string]: "var(--background)" }} className="relative isolate h-full overflow-hidden">
       <style>{css}</style>
       <style>{CANVAS_CSS}</style>
-      <IconProvider value={config.icons} style={config.iconStyle}>
+      <IconProvider value={shown(config).icons} style={shown(config).iconStyle}>
         <RootProvider value={root}>
           <div
             ref={(el) => {

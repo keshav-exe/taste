@@ -4,7 +4,7 @@ import { Menu, MenuContent, MenuItemIndicator, MenuRadioGroup, MenuRadioItem, Me
 import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectItemText, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
 import { Check, ChevronRight, Lock, LockOpen } from "lucide-react";
 import { useSyncExternalStore, type CSSProperties } from "react";
-import { FIELDS, FONTS, ICON_LIBRARIES, LIBRARY_STYLES, RADII, styleName, type Config, type FieldKey, type IconLibrary, type IconStyle } from "@/lib/studio/config";
+import { FIELDS, FONTS, ICON_LIBRARIES, LIBRARY_STYLES, RADII, styleName, YOURS, type Config, type FieldKey, type IconLibrary, type IconStyle } from "@/lib/studio/config";
 import { swatch } from "@/lib/studio/look";
 import { cn } from "@/lib/utils";
 import { Icon, IconProvider } from "./icons";
@@ -37,6 +37,13 @@ const STYLE_GLYPH: Record<string, CSSProperties> = {
 /** What a value looks like, drawn small: a swatch, a corner, a face, an icon. */
 function Glyph({ field, config }: { field: FieldKey; config: Config }) {
   const box = "grid size-5 shrink-0 place-items-center";
+  // "Yours": the project's own, which the studio can't see. A dashed ring stands in.
+  if (field !== "preset" && config[field] === YOURS)
+    return (
+      <span className={box}>
+        <span className="block size-3.5 rounded-full border-[1.5px] border-dashed border-(--ink3)" />
+      </span>
+    );
   const sw = swatch(config);
   switch (field) {
     case "preset":
@@ -100,6 +107,8 @@ function Glyph({ field, config }: { field: FieldKey; config: Config }) {
       );
   }
 }
+
+const YOURS_HINT: Partial<Record<FieldKey, string>> = { base: "your neutrals", accent: "your brand colour", heading: "your face", font: "your face" };
 
 const POPUP =
   "z-50 max-h-[min(var(--available-height),440px)] min-w-[220px] overflow-y-auto rounded-[14px] bg-(--card) p-1 text-(--ink) shadow-[0_0_0_1px_var(--hair),0_16px_40px_-12px_rgb(0_0_0/0.3)] outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0 [scrollbar-width:thin]";
@@ -211,9 +220,10 @@ export function Row({ field, config, locked, onPick, onLock }: { field: (typeof 
               <span className="grid w-5 shrink-0 place-items-center">
                 <Glyph field={field.key} config={{ ...config, [field.key]: v }} />
               </span>
-              <SelectItemText className="flex-1 truncate" style={field.key === "heading" || field.key === "font" ? { fontFamily: FONTS[v as keyof typeof FONTS].preview } : undefined}>
+              <SelectItemText className="flex-1 truncate" style={(field.key === "heading" || field.key === "font") && v !== YOURS ? { fontFamily: FONTS[v as keyof typeof FONTS].preview } : undefined}>
                 {o.label}
               </SelectItemText>
+              {v === YOURS && YOURS_HINT[field.key] && <span className="shrink-0 text-[12px] text-(--ink4)">{YOURS_HINT[field.key]}</span>}
               <SelectItemIndicator className="text-(--ink)">
                 <Check size={14} />
               </SelectItemIndicator>

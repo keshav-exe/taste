@@ -19,6 +19,7 @@ export const BASES = {
   slate: { label: "Slate", h: 257, c: 0.018 },
   mauve: { label: "Mauve", h: 320, c: 0.012 },
   olive: { label: "Olive", h: 118, c: 0.012 },
+  yours: { label: "Yours", h: 0, c: 0 },
 } as const;
 export type BaseId = keyof typeof BASES;
 
@@ -33,6 +34,7 @@ export const ACCENTS = {
   violet: { label: "Violet", l: 0.56, c: 0.22, h: 292 },
   rose: { label: "Rose", l: 0.62, c: 0.21, h: 10 },
   teal: { label: "Teal", l: 0.64, c: 0.12, h: 190 },
+  yours: { label: "Yours", l: 0, c: 0, h: 0 },
 } as const;
 export type AccentId = keyof typeof ACCENTS;
 
@@ -53,6 +55,15 @@ export const FONTS = {
   system: { label: "System", stack: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif', preview: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif' },
   serif: { label: "Newsreader", stack: '"Newsreader", "Iowan Old Style", Georgia, serif', preview: 'var(--font-newsreader), "Iowan Old Style", Georgia, serif' },
   mono: { label: "Geist Mono", stack: '"Geist Mono", ui-monospace, "SF Mono", monospace', preview: "var(--font-geist-mono), ui-monospace, monospace" },
+  dmSans: { label: "DM Sans", stack: '"DM Sans", ui-sans-serif, system-ui, sans-serif', preview: "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif" },
+  manrope: { label: "Manrope", stack: '"Manrope", ui-sans-serif, system-ui, sans-serif', preview: "var(--font-manrope), ui-sans-serif, system-ui, sans-serif" },
+  spaceGrotesk: { label: "Space Grotesk", stack: '"Space Grotesk", ui-sans-serif, system-ui, sans-serif', preview: "var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif" },
+  plex: { label: "IBM Plex Sans", stack: '"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif', preview: "var(--font-plex), ui-sans-serif, system-ui, sans-serif" },
+  figtree: { label: "Figtree", stack: '"Figtree", ui-sans-serif, system-ui, sans-serif', preview: "var(--font-figtree), ui-sans-serif, system-ui, sans-serif" },
+  jetbrains: { label: "JetBrains Mono", stack: '"JetBrains Mono", ui-monospace, "SF Mono", monospace', preview: "var(--font-jetbrains), ui-monospace, monospace" },
+  lora: { label: "Lora", stack: '"Lora", "Iowan Old Style", Georgia, serif', preview: 'var(--font-lora), "Iowan Old Style", Georgia, serif' },
+  // The project's own face: the install inherits it, the studio previews the preset's.
+  yours: { label: "Yours", stack: "inherit", preview: "inherit" },
 } as const;
 export type FontId = keyof typeof FONTS;
 
@@ -62,6 +73,7 @@ export const ICON_LIBRARIES = {
   tabler: { label: "Tabler", pkg: "@tabler/icons-react" },
   nucleo: { label: "Nucleo", pkg: "nucleo-ui-essential-fill-duo-18" },
   pika: { label: "Pika", pkg: "@pikaicons/react" },
+  yours: { label: "Yours", pkg: "" },
 } as const;
 export type IconLibrary = keyof typeof ICON_LIBRARIES;
 
@@ -89,6 +101,7 @@ export const LIBRARY_STYLES: Record<IconLibrary, { styles: IconStyle[]; names?: 
     pkgs: { duotone: "nucleo-ui-essential-fill-duo-18", outline: "nucleo-ui-essential-outline-18", solid: "nucleo-ui-essential-fill-18", duoOutline: "nucleo-ui-essential-outline-duo-18" },
   },
   pika: { styles: ["outline", "solid", "duoOutline", "duotone", "contrast"], names: { outline: "Stroke", duoOutline: "Duo stroke", duotone: "Duo solid" } },
+  yours: { styles: ["outline"], names: { outline: "As they are" } },
 };
 export const styleName = (lib: IconLibrary, style: IconStyle) => LIBRARY_STYLES[lib].names?.[style] ?? ICON_STYLES[style].label;
 /** The style a pack falls back to when the current one isn't something it draws. */
@@ -157,6 +170,27 @@ export const DEFAULTS: Record<PresetId, Config> = {
 };
 
 export const isPreset = (s: string): s is PresetId => s in PRESETS;
+
+// "Yours" on base, theme, type or icons means: keep what the project already has. The
+// install tells the agent to map the project's own palette, faces or icon pack onto the
+// preset; the studio, which can't see the project, previews the preset's own pick there.
+export const YOURS = "yours";
+export const isYours = (v: string) => v === YOURS;
+
+/** The config the studio draws: every "Yours" pick shown as the preset's own. */
+export function shown(c: Config): Config {
+  const d = DEFAULTS[c.preset];
+  const icons = c.icons === YOURS;
+  return {
+    ...c,
+    base: c.base === YOURS ? d.base : c.base,
+    accent: c.accent === YOURS ? d.accent : c.accent,
+    heading: c.heading === YOURS ? d.heading : c.heading,
+    font: c.font === YOURS ? d.font : c.font,
+    icons: icons ? d.icons : c.icons,
+    iconStyle: icons ? d.iconStyle : c.iconStyle,
+  };
+}
 
 /** The picks that differ from the preset's own, for "Your copy" and the reset dot. */
 export function changed(c: Config): FieldKey[] {
@@ -228,7 +262,7 @@ export function shuffle(c: Config, locked: ReadonlySet<FieldKey>): Config {
   const next = { ...c } as Record<string, string>;
   for (const f of FIELDS) {
     if (locked.has(f.key)) continue;
-    const keys = f.key === "iconStyle" ? LIBRARY_STYLES[next.icons as IconLibrary].styles : Object.keys(f.options);
+    const keys = (f.key === "iconStyle" ? LIBRARY_STYLES[next.icons as IconLibrary].styles : Object.keys(f.options)).filter((k) => k !== YOURS);
     next[f.key] = keys[Math.floor(Math.random() * keys.length)];
   }
   next.iconStyle = fitStyle(next.icons as IconLibrary, next.iconStyle as IconStyle);
