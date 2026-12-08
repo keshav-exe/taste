@@ -60,7 +60,7 @@ export function GetCode({ open, onOpenChange, config, link, api, base, others }:
     const to = lines.findIndex((l, i) => i > from && l.startsWith("## "));
     return [from, to < 0 ? lines.length : to];
   }, [md]);
-  const dir = `.claude/skills/${slug}`;
+  const dir = `.agents/skills/${slug}`;
 
   return (
     <Shell open={open} onOpenChange={onOpenChange} title={`Get ${name}`} text={`${name} with your picks, as a skill your agent reads. It builds every screen in this look.`}>

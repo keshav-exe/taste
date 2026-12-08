@@ -1,6 +1,6 @@
 {
   "name": "@kshv/taste",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design taste for coding agents, as six skills that sit on top of ui-sdk: taste, ink-taste, dew-taste, toplight-taste, chamfer-taste and mdxcn-taste.",
   "keywords": [
     "agent-skills",

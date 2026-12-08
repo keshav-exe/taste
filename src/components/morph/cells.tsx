@@ -792,7 +792,7 @@ const ROWS = [
     y: 62,
     levels: ["Claude", "Codex", "Other"],
     widths: [56, 52, 52],
-    outcome: ["Copy the folder into ~/.claude/skills", "Copy the folder into ~/.codex/skills", "Point your AGENTS.md at SKILL.md"],
+    outcome: ["Copy the folder into ~/.claude/skills", "Copy the folder into ~/.agents/skills", "Point your AGENTS.md at SKILL.md"],
   },
   {
     slop24: ["Smart Updates", "Real-time rules — the moment they drop."],

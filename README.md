@@ -18,10 +18,26 @@ Or use the package, which has no dependencies:
 
 ```bash
 npx @kshv/taste add taste ink-taste
-npx @kshv/taste add --all -g
+npx @kshv/taste add "https://taste.kshv.me/studio/chamfer?t=..."
 ```
 
-`-g` installs for your user (`~/.claude/skills`) instead of the project. `-a codex` installs to `.agents/skills` (`~/.codex/skills` with `-g`), and `-a agents` to `.agents/skills`. `npx @kshv/taste list` shows what's in the package.
+In a terminal it asks where to install (this project or your user) and which agents to set up, with the ones your project already uses ticked. Each skill is written once to `.agents/skills/<name>` (`~/.agents/skills` for your user), the folder Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot and Amp read. Agents with their own folder get a link to it:
+
+| Agent | Project | Your user (`-g`) |
+| --- | --- | --- |
+| Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Amp | `.agents/skills` | `~/.agents/skills` |
+| Claude Code | `.claude/skills` (linked) | `~/.claude/skills` (linked) |
+| Windsurf | `.windsurf/skills` (linked) | `~/.codeium/windsurf/skills` (linked) |
+| Goose | `.goose/skills` (linked) | `~/.config/goose/skills` (linked) |
+| Roo Code | `.roo/skills` (linked) | `~/.roo/skills` (linked) |
+
+In scripts and CI it doesn't ask. Pass the answers as flags:
+
+```bash
+npx @kshv/taste add --all --agent claude,cursor --global --yes
+```
+
+`--agent` takes a comma-separated list (without it: the agents this project uses, else Claude Code). `-g` installs for your user. `-y` skips the questions and replaces an installed copy. `--copy` copies into agent folders instead of linking. `npx @kshv/taste list` shows what's in the package.
 
 To pin the skills in a project's `package.json`, install the package and let the skills CLI link them into your agents:
 
@@ -30,9 +46,9 @@ npm i -D @kshv/taste
 npx skills sync
 ```
 
-To install by hand, copy a folder from [`skills/`](skills) into your agent's skills folder: `~/.claude/skills`, `~/.codex/skills`, or anywhere your `AGENTS.md` points.
+To install by hand, copy a folder from [`skills/`](skills) into `.agents/skills` (or `~/.agents/skills`), and into `.claude/skills` for Claude Code.
 
-To update, run the install again with `--force` (`@kshv/taste`) or `npx skills update`.
+To update, run the install again and say yes to replacing it (`--yes` in scripts), or `npx skills update`.
 
 ## Skills
 
