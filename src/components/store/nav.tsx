@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { REPO_URL } from "@/lib/install";
 import { setTheme, useDark } from "@/lib/theme";
 
-// The header is two buttons on the right: the repo with its stars, and the theme. The page
+// The header is the wordmark on the left and two buttons on the right: the repo with its stars, and the theme. The page
 // under it goes soft through a progressive blur once you scroll, instead of meeting a line.
 
 export function GitHubMark({ size = 16 }: { size?: number }) {
@@ -73,9 +73,14 @@ export function StoreNav({ stars }: { stars: number | null }) {
             <span key={px} style={{ backdropFilter: `blur(${px}px)`, WebkitBackdropFilter: `blur(${px}px)`, maskImage: `linear-gradient(to bottom, black ${from}%, transparent ${to}%)` }} />
           ))}
         </div>
-        <div className="relative flex h-(--nav-h) items-center justify-end gap-1.5 px-3 sm:px-4">
-          <GitHubStars stars={stars} />
-          <ThemeToggle />
+        <div className="relative flex h-(--nav-h) items-center justify-between gap-1.5 px-3 sm:px-4">
+          <a href="/" className="rounded-md px-1.5 py-1 text-sm font-medium tracking-tight text-(--ink) outline-offset-2 focus-visible:outline-2">
+            taste <span className="opacity-55">by kshv</span>
+          </a>
+          <div className="flex items-center gap-1.5">
+            <GitHubStars stars={stars} />
+            <ThemeToggle />
+          </div>
         </div>
       </header>
     </>
