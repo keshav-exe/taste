@@ -1,0 +1,305 @@
+/* Toplight: the materials. Needs Tailwind CSS v4 (for @utility); see SKILL.md. */
+
+/* Controls: the materials behind every button, trigger and toolbar in a design. See
+   src/components/controls.tsx for sizes and concentric radii, and DESIGN.md for the rules.
+   Primary is our graphite ink; secondary is white with a hairline border. Each is built the
+   same way: a 1px border lit from the top, a ring of its own fill, a short drop shadow and
+   a soft light pooled inside the edge. In dark designs primary turns light and secondary
+   turns graphite, so both keep their contrast. */
+/* Named values the components use, so no class carries an arbitrary value. The ctl- names
+   are unique on purpose: a project that redefines rounded-lg or text-sm keeps its own scale
+   and these stay put. Concentric radii: a bar's inner radius is its outer radius minus its padding. */
+@theme {
+  --radius-ctl-2: 2px;
+  --radius-ctl-8: 8px;
+  --radius-ctl-10: 10px;
+  --radius-ctl-11: 11px;
+  --radius-ctl-12: 12px;
+  --radius-ctl-14: 14px;
+  --radius-ctl-16: 16px;
+  --radius-ctl-17: 17px;
+  --radius-ctl-20: 20px;
+  --radius-ctl-24: 24px;
+
+  --text-ctl-sm: 0.8125rem;
+  --text-ctl: 0.84375rem;
+  --text-ctl-lg: 0.9375rem;
+
+  --tracking-ctl: -0.01em;
+  --tracking-ctl-tight: -0.015em;
+
+  --color-rec: oklch(0.66 0.22 25);
+}
+
+:root {
+  --ctl-primary: #1b1c1f;
+  --ctl-primary-hover: #2c2d32;
+  --ctl-primary-ink: #ffffff;
+  --ctl-primary-stroke: rgb(255 255 255 / 0.2);
+  --ctl-primary-shadow: 0 3px 6px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.12), inset 0 0 6px 2px rgb(255 255 255 / 0.07);
+
+  --ctl-secondary: #ffffff;
+  --ctl-secondary-hover: #f7f7f8;
+  --ctl-secondary-ink: #09090b;
+  --ctl-secondary-stroke-top: rgb(0 0 0 / 0.06);
+  --ctl-secondary-stroke-bottom: rgb(0 0 0 / 0.13);
+  --ctl-secondary-ring: transparent;
+  --ctl-secondary-shadow: 0 3px 6px -1px rgb(0 0 0 / 0.07), 0 1px 1px rgb(0 0 0 / 0.04), inset 0 -2px 4px -2px rgb(0 0 0 / 0.05);
+
+  --ctl-hover: rgb(0 0 0 / 0.05);
+  --ctl-pressed: rgb(0 0 0 / 0.08);
+  --ctl-muted: rgb(9 9 11 / 0.5);
+  --ctl-divider: rgb(0 0 0 / 0.08);
+  --ctl-focus: rgb(9 9 11 / 0.22);
+
+  /* Ink: the floating toolbar material. White paper in light designs, graphite in dark.
+     One light source either way: an edge lit from the top, a wide soft drop below. Its
+     handle is unlit (in the bar's shadow), its terminal pill is a lit well. */
+  --ctl-ink: #ffffff;
+  --ctl-ink-hover: #fafafa;
+  --ctl-ink-text: #09090b;
+  --ctl-ink-icon: rgb(9 9 11 / 0.78);
+  --ctl-ink-edge-top: rgb(0 0 0 / 0.05);
+  --ctl-ink-edge-mid: rgb(0 0 0 / 0.07);
+  --ctl-ink-edge-bottom: rgb(0 0 0 / 0.13);
+  --ctl-ink-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.16), 0 2px 4px -1px rgb(0 0 0 / 0.07), inset 0 -8px 12px -8px rgb(0 0 0 / 0.04);
+  --ctl-ink-tint: 0 0 0;
+  --ctl-ink-dash: rgb(0 0 0 / 0.2);
+  --ctl-ink-well: #f1f1f3;
+  --ctl-ink-well-hover: #ececef;
+  --ctl-ink-well-rim-top: rgb(0 0 0 / 0.09);
+  --ctl-ink-well-rim-bottom: rgb(0 0 0 / 0.03);
+  --ctl-ink-well-shadow: inset 0 2px 3px rgb(0 0 0 / 0.07), inset 0 -1px 0 rgb(255 255 255 / 0.9);
+  --ctl-ink-selected: oklch(0.62 0.2 252);
+  --ctl-ink-selected-shadow: 0 1px 2px rgb(0 0 0 / 0.16), inset 0 -4px 8px -4px rgb(0 0 0 / 0.14);
+  --ctl-ink-handle: #ebebed;
+  --ctl-ink-handle-dot: rgb(9 9 11 / 0.32);
+}
+
+/* Dark: follows the system unless the page pins a theme with data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ctl-primary: #f4f4f5;
+    --ctl-primary-hover: #ffffff;
+    --ctl-primary-ink: #09090b;
+    --ctl-primary-stroke: rgb(255 255 255 / 0.9);
+    --ctl-primary-shadow: 0 3px 6px rgb(0 0 0 / 0.45), 0 1px 1px rgb(0 0 0 / 0.3), inset 0 -2px 6px -1px rgb(0 0 0 / 0.1);
+
+    --ctl-secondary: #1f2024;
+    --ctl-secondary-hover: #26272c;
+    --ctl-secondary-ink: #f4f4f5;
+    --ctl-secondary-stroke-top: rgb(255 255 255 / 0.11);
+    --ctl-secondary-stroke-bottom: rgb(255 255 255 / 0.04);
+    --ctl-secondary-ring: rgb(0 0 0 / 0.55);
+    --ctl-secondary-shadow: 0 3px 6px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.25), inset 0 0 6px 1px rgb(255 255 255 / 0.025);
+
+    --ctl-hover: rgb(255 255 255 / 0.07);
+    --ctl-pressed: rgb(255 255 255 / 0.11);
+    --ctl-muted: rgb(244 244 245 / 0.5);
+    --ctl-divider: rgb(255 255 255 / 0.09);
+    --ctl-focus: rgb(244 244 245 / 0.28);
+
+    --ctl-ink: #2b2c2f;
+    --ctl-ink-hover: #333438;
+    --ctl-ink-text: #ffffff;
+    --ctl-ink-icon: rgb(255 255 255 / 0.88);
+    --ctl-ink-edge-top: rgb(255 255 255 / 0.16);
+    --ctl-ink-edge-mid: transparent;
+    --ctl-ink-edge-bottom: transparent;
+    --ctl-ink-shadow: 0 14px 32px -10px rgb(0 0 0 / 0.75), 0 2px 4px -1px rgb(0 0 0 / 0.5), inset 0 -8px 12px -8px rgb(0 0 0 / 0.3);
+    --ctl-ink-tint: 255 255 255;
+    --ctl-ink-dash: rgb(255 255 255 / 0.24);
+    --ctl-ink-well: #1c1d1f;
+    --ctl-ink-well-hover: #202124;
+    --ctl-ink-well-rim-top: rgb(255 255 255 / 0.14);
+    --ctl-ink-well-rim-bottom: rgb(255 255 255 / 0.04);
+    --ctl-ink-well-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), inset 0 -1px 0 rgb(255 255 255 / 0.05);
+    --ctl-ink-selected: oklch(0.64 0.2 252);
+    --ctl-ink-selected-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 -4px 8px -4px rgb(0 0 0 / 0.18);
+    --ctl-ink-handle: #151618;
+    --ctl-ink-handle-dot: rgb(244 244 245 / 0.42);
+  }
+}
+[data-theme="dark"] {
+  --ctl-primary: #f4f4f5;
+  --ctl-primary-hover: #ffffff;
+  --ctl-primary-ink: #09090b;
+  --ctl-primary-stroke: rgb(255 255 255 / 0.9);
+  --ctl-primary-shadow: 0 3px 6px rgb(0 0 0 / 0.45), 0 1px 1px rgb(0 0 0 / 0.3), inset 0 -2px 6px -1px rgb(0 0 0 / 0.1);
+
+  --ctl-secondary: #1f2024;
+  --ctl-secondary-hover: #26272c;
+  --ctl-secondary-ink: #f4f4f5;
+  --ctl-secondary-stroke-top: rgb(255 255 255 / 0.11);
+  --ctl-secondary-stroke-bottom: rgb(255 255 255 / 0.04);
+  --ctl-secondary-ring: rgb(0 0 0 / 0.55);
+  --ctl-secondary-shadow: 0 3px 6px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.25), inset 0 0 6px 1px rgb(255 255 255 / 0.025);
+
+  --ctl-hover: rgb(255 255 255 / 0.07);
+  --ctl-pressed: rgb(255 255 255 / 0.11);
+  --ctl-muted: rgb(244 244 245 / 0.5);
+  --ctl-divider: rgb(255 255 255 / 0.09);
+  --ctl-focus: rgb(244 244 245 / 0.28);
+
+  --ctl-ink: #2b2c2f;
+  --ctl-ink-hover: #333438;
+  --ctl-ink-text: #ffffff;
+  --ctl-ink-icon: rgb(255 255 255 / 0.88);
+  --ctl-ink-edge-top: rgb(255 255 255 / 0.16);
+  --ctl-ink-edge-mid: transparent;
+  --ctl-ink-edge-bottom: transparent;
+  --ctl-ink-shadow: 0 14px 32px -10px rgb(0 0 0 / 0.75), 0 2px 4px -1px rgb(0 0 0 / 0.5), inset 0 -8px 12px -8px rgb(0 0 0 / 0.3);
+  --ctl-ink-tint: 255 255 255;
+  --ctl-ink-dash: rgb(255 255 255 / 0.24);
+  --ctl-ink-well: #1c1d1f;
+  --ctl-ink-well-hover: #202124;
+  --ctl-ink-well-rim-top: rgb(255 255 255 / 0.14);
+  --ctl-ink-well-rim-bottom: rgb(255 255 255 / 0.04);
+  --ctl-ink-well-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), inset 0 -1px 0 rgb(255 255 255 / 0.05);
+  --ctl-ink-selected: oklch(0.64 0.2 252);
+  --ctl-ink-selected-shadow: 0 1px 2px rgb(0 0 0 / 0.3), inset 0 -4px 8px -4px rgb(0 0 0 / 0.18);
+  --ctl-ink-handle: #151618;
+  --ctl-ink-handle-dot: rgb(244 244 245 / 0.42);
+}
+
+/* Shared motion and states, so every control presses, focuses and disables alike. */
+@utility ctl-base {
+  border: 1px solid transparent;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, color, box-shadow, scale, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--frame, Canvas), 0 0 0 4px var(--ctl-focus);
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    scale: 0.97;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+/* The filled call to action. One per view. */
+@utility ctl-primary {
+  --ctl-fill: var(--ctl-primary);
+  color: var(--ctl-primary-ink);
+  background:
+    linear-gradient(var(--ctl-fill), var(--ctl-fill)) padding-box,
+    linear-gradient(to bottom, var(--ctl-primary-stroke), transparent 70%) border-box;
+  background-color: var(--ctl-fill);
+  box-shadow: 0 0 0 1px var(--ctl-fill), var(--ctl-primary-shadow);
+  &:hover {
+    --ctl-fill: var(--ctl-primary-hover);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 1px var(--ctl-fill), var(--ctl-primary-shadow), 0 0 0 3px var(--frame, Canvas), 0 0 0 5px var(--ctl-focus);
+  }
+}
+
+/* White with a hairline border lit from the top. Buttons, triggers, inputs and the toolbars
+   that hold ghost items. */
+@utility ctl-secondary {
+  --ctl-fill: var(--ctl-secondary);
+  color: var(--ctl-secondary-ink);
+  background:
+    linear-gradient(var(--ctl-fill), var(--ctl-fill)) padding-box,
+    linear-gradient(to bottom, var(--ctl-secondary-stroke-top), var(--ctl-secondary-stroke-bottom)) border-box;
+  background-color: var(--ctl-fill);
+  box-shadow: 0 0 0 1px var(--ctl-secondary-ring), var(--ctl-secondary-shadow);
+  &:is(button, a, [role="button"], [data-trigger]):hover {
+    --ctl-fill: var(--ctl-secondary-hover);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 1px var(--ctl-secondary-ring), var(--ctl-secondary-shadow), 0 0 0 3px var(--frame, Canvas), 0 0 0 5px var(--ctl-focus);
+  }
+}
+
+/* An item inside a toolbar or menu: no material of its own, a chip of tint on hover. */
+@utility ctl-ghost {
+  background-color: transparent;
+  &:hover {
+    background-color: var(--ctl-hover);
+  }
+  &:is([aria-pressed="true"], [aria-selected="true"], [aria-expanded="true"], [data-active], [data-popup-open]) {
+    background-color: var(--ctl-pressed);
+  }
+}
+
+/* Ink: a floating toolbar, paper in light and graphite in dark. One light source: an edge
+   lit from the top, shade pooled in the bottom, a wide soft drop. Items inside are ghosts
+   tinted with the bar's own ink, so they read on either. */
+@utility ctl-ink {
+  --ctl-fill: var(--ctl-ink);
+  --ctl-hover: rgb(var(--ctl-ink-tint) / 0.06);
+  --ctl-pressed: rgb(var(--ctl-ink-tint) / 0.1);
+  --ctl-muted: rgb(var(--ctl-ink-tint) / 0.5);
+  --ctl-divider: rgb(var(--ctl-ink-tint) / 0.1);
+  --ctl-dash: var(--ctl-ink-dash);
+  --ctl-focus: rgb(var(--ctl-ink-tint) / 0.35);
+  color: var(--ctl-ink-text);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--ctl-fill), var(--ctl-fill)) padding-box,
+    linear-gradient(to bottom, var(--ctl-ink-edge-top), var(--ctl-ink-edge-mid) 50%, var(--ctl-ink-edge-bottom)) border-box;
+  background-color: var(--ctl-fill);
+  box-shadow: var(--ctl-ink-shadow);
+}
+
+/* The terminal action on an ink bar: a well darker than the bar, its rim lit from the top,
+   shade just under the rim and a lip of light at the bottom. */
+@utility ctl-well {
+  --ctl-fill: var(--ctl-ink-well);
+  color: var(--ctl-ink-text);
+  background:
+    linear-gradient(var(--ctl-fill), var(--ctl-fill)) padding-box,
+    linear-gradient(to bottom, var(--ctl-ink-well-rim-top), var(--ctl-ink-well-rim-bottom)) border-box;
+  background-color: var(--ctl-fill);
+  box-shadow: var(--ctl-ink-well-shadow);
+  &:hover {
+    --ctl-fill: var(--ctl-ink-well-hover);
+  }
+  &:focus-visible {
+    box-shadow: var(--ctl-ink-well-shadow), 0 0 0 2px var(--ctl-ink), 0 0 0 4px var(--ctl-focus);
+  }
+}
+
+/* The selected tool on an ink bar: the bar's one coloured fill, lit from the top. */
+@utility ctl-selected {
+  color: #fff;
+  background:
+    linear-gradient(var(--ctl-ink-selected), var(--ctl-ink-selected)) padding-box,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.3), transparent 60%) border-box;
+  border: 1px solid transparent;
+  box-shadow: var(--ctl-ink-selected-shadow);
+}
+
+/* A drag handle tucked behind an ink bar. Unlit on purpose: no hairline, no inner light,
+   no shadow of its own, so it stays out of focus. */
+@utility ctl-handle {
+  background-color: var(--ctl-ink-handle);
+  color: var(--ctl-ink-handle-dot);
+}
+
+/* A zone boundary: 3px dashes with 3px gaps. */
+@utility ctl-divider-dashed {
+  width: 1px;
+  flex-shrink: 0;
+  background-image: repeating-linear-gradient(to bottom, var(--ctl-dash, rgb(0 0 0 / 0.18)) 0 3px, transparent 3px 6px);
+}
+
+@utility ctl-divider {
+  width: 1px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: var(--ctl-divider);
+}
+
+/* The same boundary laid flat, for a stacked bar. */
+@utility ctl-divider-dashed-x {
+  background-image: repeating-linear-gradient(to right, var(--ctl-dash, rgb(0 0 0 / 0.18)) 0 3px, transparent 3px 6px);
+}

@@ -1,0 +1,466 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+/* Toplight's materials, straight from the package, so the site wears what it ships. */
+@import "../../skills/toplight-taste/assets/controls.css";
+/* The skills' own components use Tailwind classes; scan them like our own source. */
+@source "../../skills";
+
+/* Dark follows the system unless the page has a pick (data-theme on <html>). */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *, :root:not([data-theme="light"])) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* The page follows the system theme until a pick is made. Every colour has a dark value. */
+:root {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  --background: light-dark(#ffffff, #0e0f11);
+  --foreground: light-dark(#0b0b0d, #f4f4f5);
+  --primary: light-dark(#1b1c1f, #ececee);
+  --primary-foreground: light-dark(#ffffff, #111113);
+  --muted: light-dark(#f4f4f5, #232428);
+  --muted-foreground: light-dark(#71717a, #8f9099);
+  --border: light-dark(rgb(9 9 11 / 0.08), rgb(255 255 255 / 0.08));
+  --ring: light-dark(oklch(0.53 0.2 260 / 0.28), oklch(0.74 0.15 255 / 0.36));
+  --radius: 0.625rem;
+
+  --ink: light-dark(#0b0b0d, #f4f4f5);
+  --ink2: light-dark(#3f3f46, #c4c4ca);
+  --ink3: light-dark(#71717a, #8f9099);
+  --ink4: light-dark(#a1a1aa, #5d5e66);
+  --hair: light-dark(rgb(9 9 11 / 0.08), rgb(255 255 255 / 0.08));
+  --card: light-dark(#ffffff, #18191c);
+  --well: light-dark(#f4f4f5, #232428);
+  --accent: light-dark(oklch(0.53 0.2 260), oklch(0.74 0.15 255));
+  --accent-ring: light-dark(oklch(0.53 0.2 260 / 0.28), oklch(0.74 0.15 255 / 0.36));
+  --accent-soft: light-dark(oklch(0.53 0.2 260 / 0.08), oklch(0.74 0.15 255 / 0.13));
+  --good: light-dark(oklch(0.52 0.14 152), oklch(0.8 0.16 152));
+  --bad: light-dark(oklch(0.55 0.2 27), oklch(0.74 0.17 25));
+
+  /* The primary button: graphite on light, and on dark it turns light so it still leads. */
+  --g: light-dark(#1b1c1f, #ececee);
+  --g-hover: light-dark(#28292e, #ffffff);
+  --g-fg: light-dark(#ffffff, #111113);
+  --g-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 -4px 6px -3px light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1)),
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.9), rgb(255 255 255 / 0.07)), 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 10px -3px rgb(0 0 0 / 0.22);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+.ft {
+  font-family: "Allo", ui-sans-serif, system-ui, sans-serif;
+}
+
+.gbtn {
+  background: var(--g);
+  color: var(--g-fg);
+  box-shadow: var(--g-shadow);
+  transition: background-color 160ms ease, translate 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gbtn:hover {
+    background: var(--g-hover);
+  }
+}
+.gbtn:active {
+  translate: 0 1px;
+}
+.gbtn:disabled,
+.gbtn[data-disabled] {
+  background: var(--well);
+  color: var(--ink4);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  translate: none;
+}
+
+[data-slot="button"]:not([data-pending]) [data-show="pending"],
+[data-slot="button"][data-pending] [data-show="idle"] {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* Phones: no 300ms wait on taps, no text selection or callout on long-press of a control,
+   and inputs at 16px so iOS doesn't zoom into them. */
+button,
+a,
+input,
+[role="button"],
+[role="slider"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"],
+[data-slot="slider"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+/* Anchors land below the header pills: 16px from the top, 44px tall, plus a little air. */
+[id] {
+  scroll-margin-top: 80px;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Surfaces shared with Shotput and Clove: the graphite plaque for toolbars, and the tile, a
+   soft shell with its detail in a white panel set 6px in (20px outside, 14px inside). */
+:root {
+  --chrome: #1b1c1f;
+  --chrome-raised: #2a2b30;
+  --chrome-ink: #f4f4f5;
+  --chrome-muted: rgb(244 244 245 / 0.6);
+  --chrome-lift: rgb(255 255 255 / 0.075);
+  --chrome-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 0 0 1px rgb(255 255 255 / 0.045), inset 0 10px 14px -10px rgb(255 255 255 / 0.05),
+    inset 0 -10px 14px -10px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.14), 0 14px 32px -12px light-dark(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.7));
+  --chrome-raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.25), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shell: light-dark(#f4f4f5, #151516);
+  --panel: light-dark(#ffffff, #1f1f21);
+  --card-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.04)), 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.06)), 0 1px 2px rgb(0 0 0 / 0.04);
+  --lift-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.07)), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.7)), 0 2px 6px rgb(0 0 0 / 0.06);
+  --vivid-orange: light-dark(oklch(0.66 0.19 52), oklch(0.76 0.19 52));
+  --vivid-pink: light-dark(oklch(0.62 0.22 352), oklch(0.72 0.22 352));
+  --vivid-violet: light-dark(oklch(0.56 0.22 298), oklch(0.68 0.22 298));
+  --vivid-blue: light-dark(oklch(0.58 0.19 255), oklch(0.7 0.19 255));
+  --vivid-green: light-dark(oklch(0.62 0.19 148), oklch(0.79 0.21 148));
+  --vivid-cyan: light-dark(oklch(0.64 0.13 212), oklch(0.8 0.15 212));
+}
+.plaque {
+  background-color: var(--chrome);
+  color: var(--chrome-ink);
+  box-shadow: var(--chrome-shadow);
+}
+.chrome-raised {
+  background-color: var(--chrome-raised);
+  box-shadow: var(--chrome-raised-shadow);
+}
+.shell {
+  background-color: var(--shell);
+  box-shadow: var(--card-shadow);
+}
+.panel {
+  background-color: var(--panel);
+  box-shadow: var(--card-shadow);
+}
+
+/* Each item in a `.marks` list takes the next hue, used by its mark. */
+.marks > :nth-child(6n + 1) { --mark: var(--vivid-orange); }
+.marks > :nth-child(6n + 2) { --mark: var(--vivid-pink); }
+.marks > :nth-child(6n + 3) { --mark: var(--vivid-violet); }
+.marks > :nth-child(6n + 4) { --mark: var(--vivid-blue); }
+.marks > :nth-child(6n + 5) { --mark: var(--vivid-green); }
+.marks > :nth-child(6n + 6) { --mark: var(--vivid-cyan); }
+.mark { color: var(--mark, var(--ink3)); }
+
+/* A FAQ answer opens and closes on the drawer curve, its height measured by the accordion. */
+.faq-panel {
+  height: var(--accordion-panel-height);
+  transition: height 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.faq-panel[data-starting-style],
+.faq-panel[data-ending-style] {
+  height: 0;
+}
+.faq-panel > p {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel {
+    transition: none;
+  }
+}
+
+/* The header bar: two buttons, no rules. Once the page scrolls, what passes under it fades
+   through three blur steps and a wash of the background that reach a little past the bar. */
+:root {
+  --nav-h: 56px;
+}
+.bar {
+  isolation: isolate;
+}
+.bar-blur {
+  position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--background) 0%, color-mix(in srgb, var(--background) 72%, transparent) 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.bar[data-scrolled] .bar-blur {
+  opacity: 1;
+}
+.bar-blur > span {
+  position: absolute;
+  inset: 0;
+}
+/* The repo button: the mark, then the stars in yellow. The star turns a point on hover. */
+.bar-stars {
+  --star: light-dark(oklch(0.72 0.16 80), oklch(0.85 0.16 90));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  color: var(--ink2);
+  outline: none;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.bar-stars:hover {
+  color: var(--ink);
+  background: var(--well);
+}
+.bar-stars:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+.bar-stars-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--star);
+}
+.bar-stars-count svg {
+  transition: rotate 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bar-stars:hover .bar-stars-count svg {
+  rotate: 72deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-blur,
+  .bar-stars-count svg {
+    transition: none;
+  }
+}
+
+/* In a layer, so utilities like max-sm:hidden still win. */
+@layer components {
+  .bar-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    color: var(--ink3);
+    outline: none;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+  .bar-icon:hover {
+    color: var(--ink);
+    background: var(--well);
+  }
+  .bar-icon:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+}
+/* The floating skill switcher: it sits over the scene while you scroll, so it needs its own
+   edge in both themes and a little of what's under it showing through. */
+.dock {
+  background: light-dark(rgb(255 255 255 / 0.82), rgb(38 39 43 / 0.82));
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.06)),
+    0 0 0 1px light-dark(rgb(9 9 11 / 0.08), rgb(255 255 255 / 0.1)),
+    0 10px 28px -10px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.7));
+}
+
+
+/* The ui-sdk demo with taste: a raised thumb that slides in its well, and a graphite switch. */
+.seg-thumb {
+  position: absolute;
+  z-index: -1;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  border-radius: 8px;
+  background: light-dark(#fff, #34353b);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.1), 0 2px 6px -2px rgb(0 0 0 / 0.12);
+  transition: left 420ms cubic-bezier(0.32, 0.72, 0, 1), width 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.taste-switch {
+  transition: background-color 200ms ease;
+}
+.taste-switch[data-checked] {
+  background: var(--g);
+}
+.taste-thumb {
+  transition: translate 420ms cubic-bezier(0.32, 0.72, 0, 1), background-color 200ms ease;
+}
+.taste-thumb[data-checked] {
+  translate: 16px 0;
+  background: light-dark(#fff, #1b1c1f);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg-thumb,
+  .taste-thumb {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ The shop */
+
+/* A preview's stage: the page's own colour pressed one step in, so a style sits on
+   something neutral in both themes. No tint, no gradient. */
+.stage {
+  background: light-dark(#f6f6f7, #131416);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+/* Dew's release card in a preview. The library's Card owns the material. */
+.dew-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.dew-card .dew-foot {
+  margin-top: auto;
+}
+.dew-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dew-title {
+  display: grid;
+  gap: 2px;
+}
+.dew-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: light-dark(#1c1c1e, #f2f2f4);
+}
+.dew-sub {
+  font-size: 12px;
+  color: light-dark(#8a8a90, #8e8e94);
+}
+.dew-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* A theme pick (data-theme on <html>, set by the toggle). The build compiles light-dark()
+   into two variables switched by the system's media query, so a pick sets those too;
+   color-scheme covers the light-dark() in CSS injected at runtime (the glass beads). */
+html[data-theme="light"] {
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --lightningcss-light: ;
+  --lightningcss-dark: initial;
+  color-scheme: dark;
+}
+
+/* Ink as plain CSS: the path at rest before the liquid draws, and where WebGL2 is
+   missing. Paper in light (drawn by a ring and a soft drop), graphite in dark (top
+   hairline, faint ring, inner light, pooled shade), the same as the shader. */
+.ink-solid {
+  background: light-dark(#fdfdfd, #28292d);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09), inset 0 -10px 14px -10px rgb(0 0 0 / 0.035), 0 1px 2px rgb(0 0 0 / 0.1), 0 14px 32px -12px rgb(0 0 0 / 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ink-solid {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 0 0 1px rgb(255 255 255 / 0.045), inset 0 10px 14px -10px rgb(255 255 255 / 0.05), inset 0 -10px 14px -10px rgb(0 0 0 / 0.4);
+  }
+}
+[data-theme="dark"] .ink-solid {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 0 0 1px rgb(255 255 255 / 0.045), inset 0 10px 14px -10px rgb(255 255 255 / 0.05), inset 0 -10px 14px -10px rgb(0 0 0 / 0.4);
+}
+
+/* mdxcn's own look, scoped to its scene: square, a recessed stage for source, dashed 2/5
+   frames with + corners, one accent for titles and the current item. */
+.mx-scene {
+  --mx-surface: light-dark(oklch(0.988 0.002 250), oklch(0.135 0.006 260));
+  --mx-stage: light-dark(oklch(0.962 0.006 250), oklch(0.165 0.008 260));
+  --mx-frame: light-dark(oklch(0.74 0.01 250), oklch(0.46 0.012 260));
+  --mx-accent: light-dark(oklch(0.5 0.14 228), oklch(0.77 0.15 228));
+  --mx-faint: light-dark(oklch(0.82 0 0), oklch(0.28 0 0));
+}
+.mx-frame {
+  background-image:
+    repeating-linear-gradient(to right, var(--mx-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--mx-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to right, var(--mx-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--mx-frame) 0 2px, transparent 2px 7px);
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-position: 0 0, 100% 0, 0 100%, 0 0;
+  background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+}
+.mx-rule-y {
+  width: 1px;
+  background-image: repeating-linear-gradient(to bottom, var(--mx-frame) 0 2px, transparent 2px 7px);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.98;
+  }
+}
+
+
